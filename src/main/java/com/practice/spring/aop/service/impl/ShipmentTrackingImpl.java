@@ -12,7 +12,7 @@ public class ShipmentTrackingImpl implements ShipmentTracking{
 
     @Override
     @MyAnnotation
-    public String shipmentProcessing() {
+    public String shipmentProcessing(int id) {
         try{
             log.info("Shipment is processing");
             Thread.sleep(1000);
@@ -29,8 +29,9 @@ public class ShipmentTrackingImpl implements ShipmentTracking{
         try{
             log.info("Tracking is processing");
             Thread.sleep(1000);
+            throw new RuntimeException("exception while tracking ");
         }
-        catch (RuntimeException | InterruptedException exception){
+        catch (InterruptedException exception){
             log.error(exception.getMessage());
         }
             return "Tracking completed";
