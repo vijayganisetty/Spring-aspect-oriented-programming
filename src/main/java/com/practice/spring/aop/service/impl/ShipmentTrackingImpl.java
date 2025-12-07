@@ -1,13 +1,17 @@
-package com.practice.spring.aop.service;
+package com.practice.spring.aop.service.impl;
 
+import com.practice.spring.aop.annotation.MyAnnotation;
+import com.practice.spring.aop.service.ShipmentTracking;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @Slf4j
 public class ShipmentTrackingImpl implements ShipmentTracking{
 
     @Override
+    @MyAnnotation
     public String shipmentProcessing() {
         try{
             log.info("Shipment is processing");
@@ -20,6 +24,7 @@ public class ShipmentTrackingImpl implements ShipmentTracking{
     }
 
     @Override
+    @Transactional
     public String shipmentTracking() {
         try{
             log.info("Tracking is processing");

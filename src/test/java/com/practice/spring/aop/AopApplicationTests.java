@@ -1,10 +1,8 @@
 package com.practice.spring.aop;
 
 import com.practice.spring.aop.service.ShipmentTracking;
-import com.practice.spring.aop.service.ShipmentTrackingImpl;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
-import org.mockito.InjectMocks;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
